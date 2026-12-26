@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e6e6e6">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Photo Ring — paste a public Google Drive folder link and browse its photos in Flat, Tilt, Ring and Gallery layouts.">
+  <title>Photo Ring — Google Drive Photo Ring</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e6e6e6'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23080808' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23080808' stroke-width='1'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <h1>Photo Ring</h1>
+      <nav class="views" aria-label="Layout views">
+        <button class="view-pill" type="button" data-view="flat" aria-pressed="true">Flat</button>
+        <button class="view-pill" type="button" data-view="tilt" aria-pressed="false">Tilt</button>
+        <button class="view-pill" type="button" data-view="ring" aria-pressed="false">Ring</button>
+        <button class="view-pill" type="button" data-view="gallery" aria-pressed="false">Gallery</button>
+        <span class="help-wrap">
+          <button class="help-btn" type="button" aria-label="How to share a folder" aria-describedby="help-tip">?</button>
+          <span class="help-tip" id="help-tip" role="tooltip">1. Set your Google Drive folder access to 'Anyone with the link'.<br>2. Paste the folder URL above.</span>
+        </span>
+      </nav>
+    </div>
+    <form class="drive-bar" id="driveForm" novalidate>
+      <label class="sr-only" for="driveInput">Paste Google Drive folder link</label>
+      <input id="driveInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste Google Drive folder link…">
+      <button type="submit" class="drive-btn primary" id="previewBtn">Preview</button>
+      <button type="button" class="drive-btn" id="copyBtn" hidden>Copy Link</button>
+    </form>
+    <p class="drive-status" id="driveStatus" role="status" aria-live="polite"></p>
+  </header>
+
+  <main class="collection" id="collection" data-view="flat" tabindex="0" aria-label="Photo collection. Scroll, drag, or use arrow keys to browse. Click a photo to view it.">
+    <div class="orbit" id="orbit" role="list" aria-label="Photos"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="memory-caption" role="status" aria-live="polite" aria-atomic="true">
+      <span class="caption-label"><span id="captionSource">Sample photos</span><span class="mock-label" id="captionCount"></span></span>
+      <span class="caption-category" id="captionTitle">—</span>
+      <span class="caption-details"><span id="captionPlace"></span><span class="caption-divider" aria-hidden="true"> / </span><span class="caption-period" id="captionDate"></span></span>
+    </div>
+    <span class="scroll-hint">Scroll or drag to browse · Click a photo to view</span>
+    <span class="counter" id="counter" aria-label="Current photo">00 / 00</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImg" alt="" referrerpolicy="no-referrer">
+      <figcaption><span id="lbTitle"></span><span class="lb-meta" id="lbMeta"></span>
+        <a id="lbDrive" href="#" target="_blank" rel="noopener" hidden>Open original in Drive ↗</a></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+    <span class="lb-counter" id="lbCounter"></span>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
